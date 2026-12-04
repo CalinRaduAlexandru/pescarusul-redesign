@@ -12,3 +12,4 @@ footer{color:#fff7e9;background:var(--deep);padding:clamp(2.2rem,6vw,5rem) 0 1re
 @media(max-width:350px){.top nav{gap:.45rem}.top nav>a:first-child{display:none}.hero-actions{row-gap:.3rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.bird,.hero-photo,.harbor img{transform:none}}
 .issue h3 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}.issue .text-link{margin-top:.55rem;font-size:.88rem}
+@media(min-width:851px){.issues{align-items:start}.issue img{height:clamp(170px,19vw,275px);aspect-ratio:auto}}
