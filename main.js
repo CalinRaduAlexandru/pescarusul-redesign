@@ -53,3 +53,31 @@ if ('IntersectionObserver' in window) {
     });
   }
 }
+
+for (const image of document.querySelectorAll('img[data-fallback]')) {
+  const fallBack = () => {
+    image.src = image.dataset.fallback;
+    delete image.dataset.fallback;
+  };
+  if (image.complete && !image.naturalWidth) fallBack();
+  else image.addEventListener('error', fallBack, { once: true });
+}
+
+const recent = document.querySelector('.recent');
+const controls = document.querySelector('.carousel-controls');
+if (recent && controls) {
+  function updateCarousel() {
+    const end = recent.scrollWidth - recent.clientWidth;
+    controls.hidden = end < 3;
+    controls.querySelector('[data-step="-1"]').disabled = recent.scrollLeft < 3;
+    controls.querySelector('[data-step="1"]').disabled = recent.scrollLeft > end - 3;
+  }
+  for (const button of controls.querySelectorAll('button')) {
+    button.addEventListener('click', () => recent.scrollBy({
+      left: recent.clientWidth * .82 * Number(button.dataset.step),
+      behavior: motion.matches ? 'instant' : 'smooth',
+    }));
+  }
+  recent.addEventListener('scroll', updateCarousel, { passive: true });
+  new ResizeObserver(updateCarousel).observe(recent);
+}
