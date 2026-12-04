@@ -373,3 +373,18 @@ p, blockquote { text-wrap: pretty; }
   .quote-art img { width: 94%; right: 3%; height: 80%; object-position: center bottom; bottom: 8%; }
   .quotes figure:first-child .quote-art img { width: 94%; }
 }
+
+/* The embedded form supplies its own border, background and button. */
+.signup.form-ready,
+.hero-signup .signup.form-ready {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+@media (max-width: 700px) {
+  .hero-signup { width: min(100%, 360px); height: 50px; min-height: 50px; }
+  .hero-signup .signup { min-height: 50px; }
+  .signup iframe { width: 100% !important; }
+}
