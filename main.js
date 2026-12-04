@@ -80,7 +80,8 @@ function draw(now) {
     paintWings(flying ? (glide + Math.floor(elapsed / frameDuration)) % frameCount : glide);
     birds.slice(1).forEach((item, index) => {
       item.element.style.setProperty('--bird-x', `${progress * rect.width * (.045 - index * .014)}px`);
-      item.element.style.setProperty('--bird-y', `${Math.sin(progress * Math.PI) * (12 + index * 6)}px`);
+      const rise = rect.width <= 700 ? 4 : 12 + index * 6;
+      item.element.style.setProperty('--bird-y', `${Math.sin(progress * Math.PI) * rise}px`);
       const tick = Math.floor(elapsed / (frameDuration + (index + 1) * 23));
       paintWings(flying ? (glide + tick + (index + 1) * 2) % frameCount : glide, item);
     });

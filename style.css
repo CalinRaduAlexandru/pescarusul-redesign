@@ -401,6 +401,12 @@ p, blockquote { text-wrap: pretty; }
 .bird-near { left: 75%; top: 16%; width: clamp(62px, 7.6vw, 108px); opacity: .8; --bank: -13deg; }
 .bird-far { left: 87%; top: 7%; width: clamp(45px, 4.7vw, 73px); opacity: .62; --bank: 6deg; }
 @media (max-width: 700px) {
-  .bird-near { left: auto; right: 4.4%; top: 13px; width: clamp(27px, 8vw, 45px); opacity: .48; }
+  .bird-near {
+    left: max(78%, calc(52vw + 110px));
+    top: clamp(10.25rem, 42vw, 16.75rem);
+    width: clamp(34px, 9.6vw, 50px);
+    translate: -50% -50%;
+    opacity: .56;
+  }
   .bird-far { display: none; }
 }
