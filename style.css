@@ -352,3 +352,5 @@ p, blockquote { text-wrap: pretty; }
   .top nav { gap: .35rem; font-size: .9rem; }
   .top .button.small .icon { display: none; }
 }
+.bird { aspect-ratio: 208 / 176; }
+.bird > img, .bird > canvas { width: 100%; height: auto; }
