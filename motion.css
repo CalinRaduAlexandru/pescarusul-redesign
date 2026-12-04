@@ -1,0 +1,42 @@
+[data-depth] {
+  transform: translate3d(0, var(--parallax-offset, 0px), 0) scale(var(--parallax-cover, 1));
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal].is-entering {
+    animation: coastal-arrival 690ms cubic-bezier(.2, .7, .23, 1) var(--reveal-delay, 0ms) backwards;
+  }
+
+  [data-reveal].is-entering:focus-within {
+    animation: none;
+  }
+}
+
+@keyframes coastal-arrival {
+  from {
+    opacity: .7;
+    translate: 0 clamp(16px, 2.4vw, 29px);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-depth] {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .brush.is-entering::after {
+    animation: brush-arrival 480ms cubic-bezier(.27,.75,.32,1) calc(var(--reveal-delay, 0ms) + 145ms) backwards;
+  }
+
+  @keyframes brush-arrival {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+}

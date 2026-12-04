@@ -9,57 +9,146 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
-<script src="main.js?v=3" defer></script>
+<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="footer.css?v=4">
+<link rel="stylesheet" href="motion.css?v=4">
+<script src="main.js?v=4" defer></script>
 </head>
 <body>
 <a class="skip" href="#continut">Mergi la conținut</a>
+<svg class="icon-library" aria-hidden="true" width="0" height="0">
+  <clipPath id="postcard-crop" clipPathUnits="objectBoundingBox"><path d="M0,.15C.18,.06 .36,.28 .55,.19S.83,.01 1,.03V1H0Z"/></clipPath>
+  <clipPath id="postcard-crop-alt" clipPathUnits="objectBoundingBox"><path d="M0,.08C.22,.19 .28,.22 .46,.15S.78,.02 1,.13V1H0Z"/></clipPath>
+  <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M3.5 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="icon-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  <symbol id="icon-calendar" viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="23" rx="3"/><path d="M10 3v7m12-7v7M4 13h24"/></symbol>
+  <symbol id="icon-leaf" viewBox="0 0 32 32"><path d="M4.5 27c4-8 9.5-12.5 16-16M7.5 22C4 12 13 5 27 4.5c1 14-7 22-18 20"/></symbol>
+  <symbol id="icon-pin" viewBox="0 0 32 32"><path d="M26.5 13c0 8.3-10.5 15.6-10.5 15.6S5.5 21.3 5.5 13a10.5 10.5 0 1 1 21 0Z"/><circle cx="16" cy="13" r="3.7"/></symbol>
+  <symbol id="icon-mail" viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="18" rx="3"/><path d="m4.5 9 10 8a2.5 2.5 0 0 0 3 0l10-8"/></symbol>
+  <symbol id="icon-pointer" viewBox="0 0 32 32"><path d="m8 6 4 22 5.5-6 5.5 6 4-3-5.8-6 7-2.7Z"/><path d="M5 10 2 9m7-5L8 1m6 3 2-2"/></symbol>
+</svg>
 <header class="top wrap">
-<a class="brand" href="#" aria-label="Pescărușul, acasă"><img class="mark" src="https://pescarusulconstanta.ro/imagini/logo.png" alt="">Pescărușul</a>
-<nav aria-label="Navigare principală"><a href="#editii">Ediții</a><a class="button small" href="#abonare">Abonează-te <span aria-hidden="true">↗</span></a></nav>
+  <a class="brand" href="#" aria-label="Pescărușul, acasă"><img class="mark" src="https://pescarusulconstanta.ro/imagini/logo.png" alt=""></a>
+  <nav aria-label="Navigare principală">
+    <a class="edition-nav" href="#editii">Ediții</a>
+    <a class="button small" href="#abonare">Abonează-te <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+  </nav>
 </header>
 <main id="continut">
 <section class="hero" aria-labelledby="titlu" data-scene>
-<div class="hero-window"><picture><source media="(max-width: 700px)" srcset="assets/cazino-portret.webp"><img class="hero-photo" fetchpriority="high" src="assets/cazino.webp" alt="Cazinoul din Constanța, pe malul mării la răsărit"></picture></div>
-<span class="bird" aria-hidden="true"><img src="assets/pescarus.webp" alt=""><canvas width="208" height="176" hidden></canvas></span>
-<div class="wrap hero-copy">
-<p class="hero-name">Pescărușul</p>
-<h1 id="titlu">Newsletterul<br> veștilor bune<br> din Constanța.</h1>
-<p class="intro">Idei, oameni, locuri și evenimente care fac orașul mai viu și mai frumos. Gratuit, săptămânal, în fiecare joi la 7:00.</p>
-<div class="signup" id="abonare"><script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="cc01637b-bdc5-4177-8d2e-fa89efc5236d"></script></div>
-<a class="button hero-fallback" href="https://pescarusul.beehiiv.com/subscribe">Abonează-te gratuit <span aria-hidden="true">→</span></a>
-<ul class="benefits"><li><span aria-hidden="true">▦</span>O ediție pe săptămână</li><li><span aria-hidden="true">♧</span>Despre oameni și inițiative reale</li><li><span aria-hidden="true">⌖</span>Doar din Constanța</li></ul>
-<a class="scroll-down" href="#joi" aria-label="Vezi ce primești joi">⌄</a>
-</div></section>
+  <div class="hero-window photo-window" data-parallax-frame>
+    <picture><source media="(max-width: 700px)" srcset="assets/hero-portret-v4.webp"><img class="hero-photo" data-depth="66" fetchpriority="high" src="assets/hero-wide-v4.webp" alt="Cazinoul din Constanța, pe malul mării la răsărit"></picture>
+  </div>
+  <span class="bird" aria-hidden="true"><img src="assets/pescarus.webp" alt=""><canvas width="208" height="176" hidden></canvas></span>
+  <div class="wrap hero-copy">
+    <p class="hero-name brush" data-reveal>Pescărușul</p>
+    <div class="hero-message" data-reveal data-reveal-delay="85">
+      <h1 id="titlu"><span>Newsletterul</span> <span>veștilor bune</span> <span>din Constanța.</span></h1>
+      <p class="intro">Idei, oameni, locuri și evenimente care fac orașul mai viu și mai frumos. Gratuit, săptămânal, în fiecare joi la&nbsp;7:00.</p>
+    </div>
+    <div class="hero-signup" id="abonare" data-reveal data-reveal-delay="150">
+      <div class="signup"><script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="cc01637b-bdc5-4177-8d2e-fa89efc5236d"></script></div>
+      <a class="button hero-fallback" href="https://pescarusul.beehiiv.com/subscribe"><svg class="icon mail-symbol" aria-hidden="true"><use href="#icon-mail"/></svg>Abonează-te gratuit<svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+    </div>
+    <ul class="benefits" data-reveal>
+      <li><svg class="icon" aria-hidden="true"><use href="#icon-calendar"/></svg><span>O ediție pe&nbsp;săptămână</span></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#icon-leaf"/></svg><span>Oameni și&nbsp;inițiative reale</span></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg><span>Doar din Constanța</span></li>
+    </ul>
+    <a class="scroll-down" href="#joi" aria-label="Vezi ce primești joi"><svg class="icon" aria-hidden="true"><use href="#icon-down"/></svg></a>
+  </div>
+  <svg class="wave-edge hero-wave" viewBox="0 0 1440 106" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#f3c984" fill-opacity=".72" d="M0 72C168 3 277 16 423 58S657 104 801 74 1053 1 1181 13 1350 49 1440 28v78H0Z"/>
+    <path fill="#fff5e7" d="M0 80C164 13 282 26 427 65S651 112 801 83 1059 9 1180 21 1350 57 1440 36v70H0Z"/>
+  </svg>
+</section>
 <section class="digest" aria-labelledby="joi">
-<div class="wrap"><div class="section-title"><h2 id="joi">Ce primești joi dimineață</h2></div>
-<div class="grid">
-<article class="topic"><img class="stamp" src="assets/icon-zbor.webp" alt="" loading="lazy"><h3>Omul cu aripi</h3><p>Un constănțean care face bine fără să se laude.</p><img class="topic-photo" src="assets/topic-franghie.webp" alt="" loading="lazy"></article>
-<article class="topic"><img class="stamp" src="assets/icon-far.webp" alt="" loading="lazy"><h3>Popas</h3><p>Un loc cu poveste, în care merită să intri.</p><img class="topic-photo" src="assets/topic-stanci.webp" alt="" loading="lazy"></article>
-<article class="topic"><img class="stamp" src="assets/icon-calendar.webp" alt="" loading="lazy"><h3>Unde putem zbura</h3><p>Ateliere, concerte și idei de ieșit în oraș până joia viitoare.</p><img class="topic-photo" src="assets/topic-carnet.webp" alt="" loading="lazy"></article>
-<article class="topic"><img class="stamp" src="assets/icon-ziar.webp" alt="" loading="lazy"><h3>Vești bune</h3><p>Lucrurile care se schimbă în bine, pe scurt și aproape de tine.</p><img class="topic-photo" src="assets/topic-cafea.webp" alt="" loading="lazy"></article>
-</div><p class="promise">Fără accidente, scandaluri și politică.</p></div></section>
+  <div class="section-photo photo-window" data-parallax-frame><img data-depth="48" src="assets/mare-digest-v4.webp" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <h2 class="brush centered" id="joi" data-reveal>Ce primești joi dimineață</h2>
+    <div class="grid">
+      <article class="topic" data-reveal data-reveal-delay="0"><div class="topic-copy"><img class="stamp" src="assets/icon-zbor.webp" alt="" loading="lazy"><h3>Omul cu aripi</h3><p>Un om din oraș care face bine fără să se laude.</p></div><div class="topic-picture"><img src="assets/topic-franghie.webp" alt="" loading="lazy"></div></article>
+      <article class="topic" data-reveal data-reveal-delay="85"><div class="topic-copy"><img class="stamp" src="assets/icon-far.webp" alt="" loading="lazy"><h3>Popas</h3><p>Un loc cu poveste, în care merită să intri.</p></div><div class="topic-picture"><img src="assets/topic-stanci.webp" alt="" loading="lazy"></div></article>
+      <article class="topic" data-reveal data-reveal-delay="170"><div class="topic-copy"><img class="stamp" src="assets/icon-calendar.webp" alt="" loading="lazy"><h3>Unde putem zbura</h3><p>Ateliere, concerte și idei de ieșit în oraș până joia viitoare.</p></div><div class="topic-picture"><img src="assets/topic-carnet.webp" alt="" loading="lazy"></div></article>
+      <article class="topic" data-reveal data-reveal-delay="255"><div class="topic-copy"><img class="stamp" src="assets/icon-ziar.webp" alt="" loading="lazy"><h3>Vești bune</h3><p>Lucrurile care se schimbă în bine, pe scurt și aproape de tine.</p></div><div class="topic-picture"><img src="assets/topic-cafea.webp" alt="" loading="lazy"></div></article>
+    </div>
+    <p class="promise" data-reveal>Fără accidente, scandaluri și politică.</p>
+  </div>
+  <svg class="wave-edge" viewBox="0 0 1440 106" preserveAspectRatio="none" aria-hidden="true"><path fill="#a8cfdf" d="M0 76C153 39 205 17 349 45s214 62 367 34 210-65 360-42 224 53 364 13v56H0Z"/><path fill="#fbf4ea" d="M0 89C153 53 205 31 349 60s214 61 367 33 210-65 360-42 224 53 364 13v42H0Z"/></svg>
+</section>
 <section class="story" id="despre" aria-labelledby="de-ce">
-<div class="story-band"><div class="wrap"><h2 id="de-ce">De ce Pescărușul</h2></div></div>
-<div class="wrap story-content">
-<div class="story-row"><img class="story-icon" src="assets/icon-zbor.webp" alt="" loading="lazy"><p><strong>Am numărat într-o zi știrile din Constanța: doar una din nouă aducea o veste bună.</strong> Binele există, dar trece neobservat.</p></div>
-<div class="story-row"><img class="story-icon" src="assets/icon-far.webp" alt="" loading="lazy"><p><strong>Pescărușul este un newsletter săptămânal gratuit din Constanța,</strong> trimis în fiecare joi dimineață. Găsești ateliere, evenimente, locuri cu poveste și constănțeni care fac bine fără zgomot.</p></div>
-<div class="email-note"><div class="story-row"><span class="story-icon blue" aria-hidden="true">✉</span><div><h3>De ce pe e-mail?</h3><p>În inbox, ediția rămâne la tine. O recitești când faci planuri de weekend sau o trimiți mai departe unui prieten.</p></div></div><a class="button" href="#abonare">Abonează-te gratuit <span aria-hidden="true">→</span></a></div>
-<p class="cancel-note"><strong>Te poți dezabona oricând,</strong> cu un singur click.</p>
-</div></section>
-<section class="voices" aria-labelledby="voci"><div class="wrap"><h2 id="voci">Ce spun constănțenii care ne citesc în fiecare joi</h2><div class="quotes">
-<figure><div><blockquote>„Ai devenit unul dintre cele mai așteptate momente ale săptămânii.”</blockquote><figcaption>Ciprian</figcaption></div><img src="assets/nod.webp" loading="lazy" alt=""></figure>
-<figure><div><blockquote>„Găsesc într-un singur loc ceea ce mie mi-ar fi luat probabil zeci de minute de căutări pe marele internet.”</blockquote><figcaption>Mădălina</figcaption></div><img src="assets/ceasca.webp" loading="lazy" alt=""></figure>
-<figure><div><blockquote>„Mulțumesc din nou pentru atâtea informații utile și frumoase, pescăruș!”</blockquote><figcaption>Raluca</figcaption></div><img src="assets/scoica.webp" loading="lazy" alt=""></figure>
-</div></div></section>
+  <div class="story-band">
+    <div class="section-photo photo-window" data-parallax-frame><img data-depth="36" src="assets/faleza-poveste-v4.webp" alt="" loading="lazy"></div>
+    <div class="wrap"><h2 class="brush centered" id="de-ce" data-reveal>De ce Pescărușul</h2></div>
+    <svg class="wave-edge" viewBox="0 0 1440 106" preserveAspectRatio="none" aria-hidden="true"><path fill="#fbf4ea" d="M0 64C137 26 231 75 372 77S574 31 711 51s228 46 359 23 213-46 370-27v59H0Z"/></svg>
+  </div>
+  <div class="wrap story-content">
+    <div class="story-row" data-reveal><img class="story-icon" src="assets/icon-zbor.webp" alt="" loading="lazy"><p><strong>Am numărat într-o zi știrile din Constanța: doar una din nouă aducea o veste bună.</strong> Binele există, dar trece neobservat.</p></div>
+    <div class="story-row" data-reveal><img class="story-icon" src="assets/icon-far.webp" alt="" loading="lazy"><p><strong>Pescărușul este un newsletter săptămânal gratuit din Constanța,</strong> trimis în fiecare joi dimineață. Găsești ateliere, evenimente, locuri cu poveste și constănțeni care fac bine fără zgomot.</p></div>
+    <div class="email-note" data-reveal>
+      <div class="story-row"><span class="story-icon icon-disc"><svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg></span><div><h3>De ce pe e-mail?</h3><p>În inbox, ediția rămâne la tine. O recitești când faci planuri de weekend sau o trimiți mai departe unui prieten.</p></div></div>
+      <a class="button" href="#abonare">Abonează-te gratuit <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+    </div>
+    <p class="cancel-note" data-reveal><svg class="icon" aria-hidden="true"><use href="#icon-pointer"/></svg><span><strong>Te poți dezabona oricând,</strong> cu un singur click.</span></p>
+  </div>
+</section>
+<section class="voices" aria-labelledby="voci">
+  <div class="wrap">
+    <h2 class="brush" id="voci" data-reveal>Ce spun constănțenii care ne citesc în fiecare joi</h2>
+    <div class="quotes">
+      <figure data-reveal><div class="quote-copy"><blockquote>„Ai devenit unul dintre cele mai așteptate momente ale săptămânii.”</blockquote><figcaption>Ciprian</figcaption></div><div class="quote-art"><img src="assets/decupaj-nod.webp" loading="lazy" alt=""></div></figure>
+      <figure data-reveal><div class="quote-copy"><blockquote>„Găsesc într-un singur loc ceea ce mie mi-ar fi luat probabil zeci de minute de căutări pe marele internet.”</blockquote><figcaption>Mădălina</figcaption></div><div class="quote-art"><img src="assets/decupaj-ceasca.webp" loading="lazy" alt=""></div></figure>
+      <figure data-reveal><div class="quote-copy"><blockquote>„Mulțumesc din nou pentru atâtea informații utile și frumoase, pescăruș!”</blockquote><figcaption>Raluca</figcaption></div><div class="quote-art"><img src="assets/decupaj-scoica.webp" loading="lazy" alt=""></div></figure>
+    </div>
+  </div>
+  <svg class="wave-edge voices-wave" viewBox="0 0 1440 106" preserveAspectRatio="none" aria-hidden="true"><path fill="#8dbbd2" d="M0 34C136 1 228 9 340 48s185 41 312 9 177-36 292-11 195 36 302-1 136-35 194-26v87H0Z"/><path fill="#144f74" d="M0 49C131 20 230 27 337 64s185 40 315 8 177-36 292-12 195 37 301-1 135-33 195-24v71H0Z"/></svg>
+</section>
 <section class="wrap editions" id="editii" aria-labelledby="ed">
-<div class="section-title"><h2 id="ed">Ultimele ediții</h2><a class="text-link" href="https://pescarusulconstanta.ro/editii/">Vezi arhiva <span aria-hidden="true">↗</span></a></div>
+<div class="edition-heading" data-reveal><h2 id="ed">Ultimele ediții</h2><p class="brush">Din newsletterul Pescărușul</p></div>
 <div class="issues">
-<article class="issue featured"><img loading="lazy" src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80,width=1920,height=3840/uploads/asset/file/4d0784f9-d99e-49f9-8abc-1d337813eab5/omul_1_paul_si_catalina.jpg?t=1796234067" data-fallback="assets/cafenea.webp" alt="Paul și Cătălina, în fotografia ediției 7"><div><p class="meta">Ediția 7 · joi, 3 decembrie 2026</p><h3><a href="https://pescarusulconstanta.ro/editia-7-doi-oameni-doua-lumi-acelasi-zbor.html">Doi oameni, două lumi, același zbor</a></h3><p>Planuri pentru săptămână, gesturi de solidaritate și un popas printre antichități.</p><a class="text-link" href="https://pescarusulconstanta.ro/editia-7-doi-oameni-doua-lumi-acelasi-zbor.html">Citește ediția <span aria-hidden="true">↗</span></a></div></article>
-</div><h3 class="recent-title">Alte ediții recente</h3><div class="recent" id="editii-recente" tabindex="0" aria-label="Alte ediții recente"><article class="issue"><img loading="lazy" src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80,width=1920,height=3840/uploads/asset/file/efbc9862-8268-4b49-a9c3-881571f299bb/Omul_cu_aripi_Madalina_2.jpg?t=1795438747" data-fallback="assets/copaci.webp" alt="Plantarea unui puiet, în fotografia ediției 6"><div><p class="meta">Ediția 6 · joi, 26 noiembrie 2026</p><h3><a href="https://pescarusulconstanta.ro/editia-6-un-om-o-postare-si-o-mie-de-copaci.html">Un om, o postare și o mie de copaci</a></h3></div></article>
-<article class="issue"><img loading="lazy" src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,quality=80,width=1200,onerror=redirect/uploads/asset/file/afe35b4d-89f1-4971-9868-addd819621ea/miniatura5.jpg?t=1795067870" data-fallback="assets/atelier.webp" alt="Decorațiuni lucrate manual, în fotografia ediției 5"><div><p class="meta">Ediția 5 · joi, 19 noiembrie 2026</p><h3><a href="https://pescarusulconstanta.ro/editia-5-femeia-care-a-primit-un-talant-si-l-a-inmultit-in-o.html">Femeia care a primit un talent și l-a înmulțit în oameni</a></h3></div></article>
-</div><div class="carousel-controls" hidden><button type="button" aria-label="Ediția precedentă" data-step="-1" aria-controls="editii-recente">←</button><button type="button" aria-label="Ediția următoare" data-step="1" aria-controls="editii-recente">→</button></div></section>
-<section class="next"><div class="wrap"><p class="kicker">Următorul zbor</p><h2>Ediția 8 pleacă joi,<br>10 decembrie, la 7:00.</h2><a class="button" href="#abonare">Abonează-te gratuit <span aria-hidden="true">→</span></a></div></section>
+<article class="issue featured" data-reveal><div class="featured-photo"><img loading="lazy" src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80,width=1920,height=3840/uploads/asset/file/4d0784f9-d99e-49f9-8abc-1d337813eab5/omul_1_paul_si_catalina.jpg?t=1796234067" data-fallback="assets/cafenea.webp" alt="Paul și Cătălina, în fotografia ediției 7"><p class="meta date-pill">Ediția 7 · joi, 3 decembrie 2026</p></div><div class="issue-copy"><h3><a href="https://pescarusulconstanta.ro/editia-7-doi-oameni-doua-lumi-acelasi-zbor.html">Doi oameni, două lumi, același zbor</a></h3><p>20 de lucruri de făcut până miercuri, o listă de nevoi bifată în 24 de ore și un loc cu antichități.</p><a class="button" href="https://pescarusulconstanta.ro/editia-7-doi-oameni-doua-lumi-acelasi-zbor.html">Citește ediția <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a></div></article>
+</div><div class="recent-heading" data-reveal><h3 class="recent-title">Alte ediții recente</h3><a class="button outline" href="https://pescarusulconstanta.ro/editii/">Vezi toate <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a></div><div class="recent" id="editii-recente" tabindex="0" aria-label="Alte ediții recente"><article class="issue recent-card" data-reveal><img loading="lazy" src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80,width=1920,height=3840/uploads/asset/file/efbc9862-8268-4b49-a9c3-881571f299bb/Omul_cu_aripi_Madalina_2.jpg?t=1795438747" data-fallback="assets/copaci.webp" alt="Plantarea unui puiet, în fotografia ediției 6"><div class="issue-copy"><h3><a href="https://pescarusulconstanta.ro/editia-6-un-om-o-postare-si-o-mie-de-copaci.html">Un om, o postare și o mie de copaci</a></h3><div class="issue-foot"><svg class="icon" aria-hidden="true"><use href="#icon-calendar"/></svg><p class="meta">Ediția 6<br>joi, 26 noiembrie 2026</p><a class="round-link" href="https://pescarusulconstanta.ro/editia-6-un-om-o-postare-si-o-mie-de-copaci.html" aria-label="Citește Un om, o postare și o mie de copaci"><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a></div></div></article>
+<article class="issue recent-card" data-reveal><img loading="lazy" src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,quality=80,width=1200,onerror=redirect/uploads/asset/file/afe35b4d-89f1-4971-9868-addd819621ea/miniatura5.jpg?t=1795067870" data-fallback="assets/atelier.webp" alt="Decorațiuni lucrate manual, în fotografia ediției 5"><div class="issue-copy"><h3><a href="https://pescarusulconstanta.ro/editia-5-femeia-care-a-primit-un-talant-si-l-a-inmultit-in-o.html">Femeia care a primit un talent și l-a înmulțit în oameni</a></h3><div class="issue-foot"><svg class="icon" aria-hidden="true"><use href="#icon-calendar"/></svg><p class="meta">Ediția 5<br>joi, 19 noiembrie 2026</p><a class="round-link" href="https://pescarusulconstanta.ro/editia-5-femeia-care-a-primit-un-talant-si-l-a-inmultit-in-o.html" aria-label="Citește Femeia care a primit un talent și l-a înmulțit în oameni"><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a></div></div></article>
+</div><div class="carousel-controls" hidden><button type="button" aria-label="Ediția precedentă" data-step="-1" aria-controls="editii-recente">←</button><div class="carousel-dots" aria-label="Selectează ediția"><button type="button" data-slide="0" aria-label="Arată ediția 6" aria-current="true"></button><button type="button" data-slide="1" aria-label="Arată ediția 5"></button></div><button type="button" aria-label="Ediția următoare" data-step="1" aria-controls="editii-recente">→</button></div></section>
+<section class="next" aria-labelledby="urmatorul-zbor">
+  <div class="next-landscape" data-parallax-frame aria-hidden="true">
+    <img class="next-photo" src="assets/rasarit.webp" alt="" loading="lazy" decoding="async" data-depth="52">
+  </div>
+  <div class="wrap next-copy" data-reveal>
+    <p class="kicker">Următorul zbor</p>
+    <h2 id="urmatorul-zbor"><span>Ediția 8 pleacă joi,</span> <time datetime="2026-12-10T07:00:00+02:00">10 decembrie, la 7:00.</time></h2>
+    <a class="button sea-button" href="#abonare">
+      Abonează-te gratuit
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h17m-7-7 7 7-7 7"/></svg>
+    </a>
+  </div>
+  <svg class="footer-tide" width="1440" height="130" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M0 64C148 91 206 13 378 19c180 6 236 84 407 70 150-12 214-73 393-66 100 4 175 36 262 21v86H0Z" fill="#ecc977"/>
+    <path d="M0 77C151 91 230 21 370 31c166 12 256 84 431 67 158-15 253-71 388-61 113 8 179 40 251 27v66H0Z" fill="#78a9c1"/>
+    <path d="M0 95C159 101 220 36 362 46c166 12 250 83 430 64 173-18 251-70 393-60 111 8 190 44 255 33v47H0Z" fill="currentColor"/>
+  </svg>
+</section>
 </main>
-<footer><div class="wrap"><a class="brand" href="#"><img class="mark" src="https://pescarusulconstanta.ro/imagini/logo.png" alt="">Pescărușul</a><p>Newsletterul veștilor bune din Constanța.</p><div class="footer-end"><a href="mailto:salut@pescarusulconstanta.ro">salut@pescarusulconstanta.ro</a><a href="https://www.facebook.com/pescarusul.constanta">Facebook</a><a href="https://www.instagram.com/pescarusul.constanta">Instagram</a><span>Concept de redesign</span></div></div></footer>
+<footer class="sea-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-summary" data-reveal>
+      <a class="brand footer-brand" href="#" aria-label="Pescărușul, la începutul paginii"><img class="mark" src="https://pescarusulconstanta.ro/imagini/logo.png" alt="" loading="lazy"><span>Pescărușul</span></a>
+      <p>Newsletterul veștilor bune din Constanța.</p>
+    </div>
+    <p class="social-caption">Ne găsești și aici</p>
+    <nav class="social-links" aria-label="Rețele sociale și contact">
+      <a href="https://www.facebook.com/pescarusul.constanta" aria-label="Pescărușul pe Facebook">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 22v-9h3l.5-3.5H14V7.25c0-1 .3-1.75 1.8-1.75H18V2.35A22 22 0 0 0 15.1 2C12.2 2 10 3.8 10 7v2.5H7V13h3v9h4Z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/pescarusul.constanta" aria-label="Pescărușul pe Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="mailto:salut@pescarusulconstanta.ro" aria-label="Scrie-i Pescărușului pe e-mail">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2.4"/><path stroke-linecap="round" stroke-linejoin="round" d="m3.3 6.8 7.4 5.7a2.1 2.1 0 0 0 2.6 0l7.4-5.7"/></svg>
+      </a>
+    </nav>
+    <a class="footer-email" href="mailto:salut@pescarusulconstanta.ro">salut@pescarusulconstanta.ro</a>
+    <p class="footer-colophon">© Pescărușul <span aria-hidden="true">·</span> Concept de redesign</p>
+  </div>
+</footer>
 </body></html>

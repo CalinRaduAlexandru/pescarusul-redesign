@@ -1,18 +1,23 @@
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
-const scenes = [...document.querySelectorAll('[data-scene]')];
+const parallaxLayers = [...document.querySelectorAll('[data-depth]')].map(layer => ({
+  layer,
+  frame: layer.closest('[data-parallax-frame]') || layer.parentElement,
+  depth: Math.max(0, Number(layer.dataset.depth) || 0),
+}));
+const hero = document.querySelector('.hero');
 const bird = document.querySelector('.bird');
-const wingCanvas = bird.querySelector('canvas');
-const wingContext = wingCanvas.getContext('2d');
+const wingCanvas = bird?.querySelector('canvas');
+const wingContext = wingCanvas?.getContext('2d');
 const wingFrames = new Image();
-const frameWidth = wingCanvas.width;
-const frameHeight = wingCanvas.height;
+const frameWidth = wingCanvas?.width;
+const frameHeight = wingCanvas?.height;
 const frameCount = 8;
 const glide = 2;
 const frameDuration = 74;
 let frame, previousScroll = scrollY, flightStart, lastScroll, renderedPose;
 
 function paintWings(pose) {
-  if (!wingFrames.complete || !wingFrames.naturalWidth || pose === renderedPose) return;
+  if (!wingContext || !wingFrames.complete || !wingFrames.naturalWidth || pose === renderedPose) return;
   wingContext.clearRect(0, 0, frameWidth, frameHeight);
   wingContext.drawImage(wingFrames,
     (pose % 4) * frameWidth, Math.floor(pose / 4) * frameHeight, frameWidth, frameHeight,
@@ -22,8 +27,26 @@ function paintWings(pose) {
   bird.classList.add('sprite-ready');
 }
 
-wingFrames.addEventListener('load', () => paintWings(glide));
-wingFrames.src = 'assets/pescarus-zbor.webp';
+if (wingContext) {
+  wingFrames.addEventListener('load', () => paintWings(glide));
+  wingFrames.src = 'assets/pescarus-zbor.webp';
+}
+
+function movePhotography() {
+  const viewportHeight = window.innerHeight;
+  const strength = window.innerWidth <= 600 ? .76 : 1;
+  for (const { layer, frame, depth } of parallaxLayers) {
+    const rect = frame.getBoundingClientRect();
+    if (rect.height === 0 || rect.bottom < 0 || rect.top > viewportHeight) continue;
+
+    // Measure the frame instead of the transformed image so scroll never feeds back into the offset.
+    const progress = (viewportHeight - 2 * rect.top - rect.height) / (viewportHeight + rect.height);
+    const travel = Math.min(depth * strength, rect.height * .13);
+    const offset = Math.max(-1, Math.min(1, progress)) * travel;
+    layer.style.setProperty('--parallax-offset', `${offset.toFixed(2)}px`);
+    layer.style.setProperty('--parallax-cover', (1 + 2 * (travel + 1) / rect.height).toFixed(4));
+  }
+}
 
 function draw(now) {
   frame = undefined;
@@ -33,20 +56,16 @@ function draw(now) {
     paintWings(glide);
     return;
   }
+  movePhotography();
+  if (!hero || !bird) return;
+
   const moving = scrollY !== previousScroll;
   previousScroll = scrollY;
   if (moving) {
     flightStart ??= now;
     lastScroll = now;
   }
-  for (const scene of scenes) {
-    const rect = scene.getBoundingClientRect();
-    if (rect.bottom < 0 || rect.top > innerHeight) continue;
-    const distance = rect.top + rect.height / 2 - innerHeight / 2;
-    const drift = Math.max(-18, Math.min(18, distance * .055));
-    scene.style.setProperty('--drift', `${drift}px`);
-  }
-  const rect = scenes[0].getBoundingClientRect();
+  const rect = hero.getBoundingClientRect();
   const elapsed = flightStart === undefined ? 0 : now - flightStart;
   const flying = flightStart !== undefined && rect.bottom > 0 &&
     (now - lastScroll < 250 || elapsed % (frameCount * frameDuration) >= frameDuration);
@@ -74,15 +93,16 @@ if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {
       if (!isIntersecting) continue;
-      target.classList.add('reveal');
+      if (!motion.matches) target.classList.add('is-entering');
       observer.unobserve(target);
     }
-  }, { threshold: .12 });
-  for (const group of document.querySelectorAll('.grid, .issues, .quotes')) {
-    [...group.children].forEach((item, index) => {
-      item.style.setProperty('--delay', `${index * 65}ms`);
-      observer.observe(item);
-    });
+  }, { rootMargin: '0px 0px -24px 0px', threshold: .03 });
+  for (const item of document.querySelectorAll('[data-reveal]')) {
+    const siblings = [...item.parentElement.children].filter(element => element.hasAttribute('data-reveal'));
+    const requestedDelay = item.dataset.revealDelay ?? siblings.indexOf(item) * 70;
+    const delay = Math.min(280, Math.max(0, Number(requestedDelay) || 0));
+    item.style.setProperty('--reveal-delay', `${delay}ms`);
+    observer.observe(item);
   }
 }
 
@@ -97,19 +117,68 @@ for (const image of document.querySelectorAll('img[data-fallback]')) {
 
 const recent = document.querySelector('.recent');
 const controls = document.querySelector('.carousel-controls');
+const carouselDots = document.querySelector('.carousel-dots');
 if (recent && controls) {
+  const cards = [...recent.children];
+  const dots = [...(carouselDots?.querySelectorAll('button[data-slide]') || [])];
+
+  function slideOffset(index, end) {
+    const first = cards[0].getBoundingClientRect().left;
+    return Math.min(end, cards[index].getBoundingClientRect().left - first);
+  }
+
   function updateCarousel() {
     const end = recent.scrollWidth - recent.clientWidth;
     controls.hidden = end < 3;
+    if (carouselDots) carouselDots.hidden = end < 3;
     controls.querySelector('[data-step="-1"]').disabled = recent.scrollLeft < 3;
     controls.querySelector('[data-step="1"]').disabled = recent.scrollLeft > end - 3;
+    let active = 0;
+    let nearest = Infinity;
+    for (const [index] of cards.entries()) {
+      const distance = Math.abs(recent.scrollLeft - slideOffset(index, end));
+      if (distance < nearest) {
+        nearest = distance;
+        active = index;
+      }
+    }
+    for (const dot of dots) {
+      if (Number(dot.dataset.slide) === active) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
+    }
   }
-  for (const button of controls.querySelectorAll('button')) {
+  for (const button of controls.querySelectorAll('button[data-step]')) {
     button.addEventListener('click', () => recent.scrollBy({
       left: recent.clientWidth * .82 * Number(button.dataset.step),
       behavior: motion.matches ? 'instant' : 'smooth',
     }));
   }
+  for (const dot of dots) {
+    const index = Number(dot.dataset.slide);
+    if (!cards[index]) continue;
+    dot.addEventListener('click', () => recent.scrollTo({
+      left: slideOffset(index, recent.scrollWidth - recent.clientWidth),
+      behavior: motion.matches ? 'instant' : 'smooth',
+    }));
+  }
   recent.addEventListener('scroll', updateCarousel, { passive: true });
-  new ResizeObserver(updateCarousel).observe(recent);
+  if ('ResizeObserver' in window) new ResizeObserver(updateCarousel).observe(recent);
+  else addEventListener('resize', updateCarousel);
+  updateCarousel();
+}
+
+const signup = document.querySelector('.signup');
+if (signup) {
+  function checkSignup() {
+    const form = signup.querySelector('iframe');
+    if (!form) return;
+    if (!form.title) form.title = 'Formular de abonare Pescărușul';
+    if (form.dataset.bhvSized === 'true') {
+      signup.classList.add('form-ready');
+      signupObserver.disconnect();
+    }
+  }
+  const signupObserver = new MutationObserver(checkSignup);
+  signupObserver.observe(signup, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-bhv-sized'] });
+  checkSignup();
 }
