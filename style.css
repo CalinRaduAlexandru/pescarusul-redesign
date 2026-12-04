@@ -354,3 +354,22 @@ p, blockquote { text-wrap: pretty; }
 }
 .bird { aspect-ratio: 208 / 176; }
 .bird > img, .bird > canvas { width: 100%; height: auto; }
+
+.hero-signup { isolation: isolate; }
+.signup.form-ready { background: #fff9ee; }
+.bird { top: clamp(14px, 2.45vw, 33px); }
+.bird > img, .bird > canvas { position: absolute; inset: 0; }
+.closing-signup {
+  position: relative; width: min(100%, 590px); height: 75px;
+  margin: clamp(1.2rem, 3vw, 2rem) auto 0;
+}
+@media (max-width: 700px) {
+  .hero-signup { width: min(100%, 400px); margin-inline: auto; height: 56px; }
+  .hero-signup .signup { height: 100%; }
+  .hero-signup .signup.form-ready { background: #fff9ee; }
+  .signup iframe { min-height: 0; }
+  .closing-signup { height: 56px; }
+  .quote-art { min-height: 120px; }
+  .quote-art img { width: 94%; right: 3%; height: 80%; object-position: center bottom; bottom: 8%; }
+  .quotes figure:first-child .quote-art img { width: 94%; }
+}

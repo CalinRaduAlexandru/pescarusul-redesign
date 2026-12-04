@@ -167,8 +167,7 @@ if (recent && controls) {
   updateCarousel();
 }
 
-const signup = document.querySelector('.signup');
-if (signup) {
+for (const signup of document.querySelectorAll('.signup')) {
   function checkSignup() {
     const form = signup.querySelector('iframe');
     if (!form) return;
