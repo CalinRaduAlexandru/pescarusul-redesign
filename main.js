@@ -1,15 +1,44 @@
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const scenes = [...document.querySelectorAll('[data-scene]')];
 const bird = document.querySelector('.bird');
-let frame, previousScroll = scrollY, velocity = 0, phase = 0;
+const wingCanvas = bird.querySelector('canvas');
+const wingContext = wingCanvas.getContext('2d');
+const wingFrames = new Image();
+const frameWidth = wingCanvas.width;
+const frameHeight = wingCanvas.height;
+const frameCount = 8;
+const glide = 2;
+const frameDuration = 74;
+let frame, previousScroll = scrollY, flightStart, lastScroll, renderedPose;
 
-function draw() {
+function paintWings(pose) {
+  if (!wingFrames.complete || !wingFrames.naturalWidth || pose === renderedPose) return;
+  wingContext.clearRect(0, 0, frameWidth, frameHeight);
+  wingContext.drawImage(wingFrames,
+    (pose % 4) * frameWidth, Math.floor(pose / 4) * frameHeight, frameWidth, frameHeight,
+    0, 0, frameWidth, frameHeight);
+  renderedPose = pose;
+  wingCanvas.hidden = false;
+  bird.classList.add('sprite-ready');
+}
+
+wingFrames.addEventListener('load', () => paintWings(glide));
+wingFrames.src = 'assets/pescarus-zbor.webp';
+
+function draw(now) {
   frame = undefined;
-  if (motion.matches) return;
-  const delta = scrollY - previousScroll;
+  if (motion.matches) {
+    previousScroll = scrollY;
+    flightStart = lastScroll = undefined;
+    paintWings(glide);
+    return;
+  }
+  const moving = scrollY !== previousScroll;
   previousScroll = scrollY;
-  velocity = Math.min(20, Math.abs(delta) + velocity * .78);
-  phase += Math.min(.38, velocity * .016);
+  if (moving) {
+    flightStart ??= now;
+    lastScroll = now;
+  }
   for (const scene of scenes) {
     const rect = scene.getBoundingClientRect();
     if (rect.bottom < 0 || rect.top > innerHeight) continue;
@@ -17,16 +46,19 @@ function draw() {
     const drift = Math.max(-18, Math.min(18, distance * .055));
     scene.style.setProperty('--drift', `${drift}px`);
   }
-  const hero = scenes[0];
-  const rect = hero.getBoundingClientRect();
+  const rect = scenes[0].getBoundingClientRect();
+  const elapsed = flightStart === undefined ? 0 : now - flightStart;
+  const flying = flightStart !== undefined && rect.bottom > 0 &&
+    (now - lastScroll < 250 || elapsed % (frameCount * frameDuration) >= frameDuration);
+  if (!flying) flightStart = lastScroll = undefined;
   if (rect.bottom > 0) {
     const progress = Math.max(0, Math.min(1, scrollY / (rect.height + 100)));
-    bird.style.setProperty('--bird-x', `${progress * rect.width * .43}px`);
-    bird.style.setProperty('--bird-y', `${Math.sin(progress * Math.PI) * rect.height * .11}px`);
+    bird.style.setProperty('--bird-x', `${progress * rect.width * .32}px`);
+    bird.style.setProperty('--bird-y', `${Math.sin(progress * Math.PI) * rect.height * .07}px`);
     bird.style.setProperty('--bank', `${-8 + progress * 10}deg`);
-    bird.style.setProperty('--flap', String(1 - Math.abs(Math.sin(phase)) * Math.min(.52, velocity * .027)));
+    paintWings(flying ? (glide + Math.floor(elapsed / frameDuration)) % frameCount : glide);
   }
-  if (velocity > .15) frame = requestAnimationFrame(draw);
+  if (flying) frame = requestAnimationFrame(draw);
 }
 
 function schedule() {
