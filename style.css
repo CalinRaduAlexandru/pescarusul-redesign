@@ -388,3 +388,11 @@ p, blockquote { text-wrap: pretty; }
   .hero-signup .signup { min-height: 50px; }
   .signup iframe { width: 100% !important; }
 }
+
+.digest {
+  margin-top: calc(-1 * var(--shared-tide));
+  padding-top: calc(clamp(2.9rem, 6.7vw, 6.6rem) + var(--shared-tide) * .55);
+  mask:
+    linear-gradient(#000 0 0) 0 var(--shared-tide) / 100% 100% no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 106' preserveAspectRatio='none'%3E%3Cpath d='M0 72C168 3 277 16 423 58S657 104 801 74 1053 1 1181 13 1350 49 1440 28v78H0Z'/%3E%3C/svg%3E") 0 0 / 100% calc(var(--shared-tide) + 1px) no-repeat;
+}
