@@ -396,3 +396,11 @@ p, blockquote { text-wrap: pretty; }
     linear-gradient(#000 0 0) 0 var(--shared-tide) / 100% 100% no-repeat,
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 106' preserveAspectRatio='none'%3E%3Cpath d='M0 72C168 3 277 16 423 58S657 104 801 74 1053 1 1181 13 1350 49 1440 28v78H0Z'/%3E%3C/svg%3E") 0 0 / 100% calc(var(--shared-tide) + 1px) no-repeat;
 }
+
+.bird-distant { filter: none; }
+.bird-near { left: 75%; top: 16%; width: clamp(62px, 7.6vw, 108px); opacity: .8; --bank: -13deg; }
+.bird-far { left: 87%; top: 7%; width: clamp(45px, 4.7vw, 73px); opacity: .62; --bank: 6deg; }
+@media (max-width: 700px) {
+  .bird-near { left: auto; right: 4.4%; top: 13px; width: clamp(27px, 8vw, 45px); opacity: .48; }
+  .bird-far { display: none; }
+}

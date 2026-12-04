@@ -6,29 +6,31 @@ const parallaxLayers = [...document.querySelectorAll('[data-depth]')].map(layer 
 }));
 const hero = document.querySelector('.hero');
 const bird = document.querySelector('.bird');
-const wingCanvas = bird?.querySelector('canvas');
-const wingContext = wingCanvas?.getContext('2d');
+const birds = [...document.querySelectorAll('.bird')].map(element => {
+  const canvas = element.querySelector('canvas');
+  return { element, canvas, context: canvas?.getContext('2d'), pose: undefined };
+});
 const wingFrames = new Image();
-const frameWidth = wingCanvas?.width;
-const frameHeight = wingCanvas?.height;
 const frameCount = 8;
 const glide = 2;
 const frameDuration = 74;
-let frame, previousScroll = scrollY, flightStart, lastScroll, renderedPose;
+let frame, previousScroll = scrollY, flightStart, lastScroll;
 
-function paintWings(pose) {
-  if (!wingContext || !wingFrames.complete || !wingFrames.naturalWidth || pose === renderedPose) return;
-  wingContext.clearRect(0, 0, frameWidth, frameHeight);
-  wingContext.drawImage(wingFrames,
-    (pose % 4) * frameWidth, Math.floor(pose / 4) * frameHeight, frameWidth, frameHeight,
-    0, 0, frameWidth, frameHeight);
-  renderedPose = pose;
-  wingCanvas.hidden = false;
-  bird.classList.add('sprite-ready');
+function paintWings(pose, birdFrame = birds[0]) {
+  if (!birdFrame?.context || !wingFrames.complete || !wingFrames.naturalWidth || pose === birdFrame.pose) return;
+  const { element, canvas, context } = birdFrame;
+  const { width, height } = canvas;
+  context.clearRect(0, 0, width, height);
+  context.drawImage(wingFrames,
+    (pose % 4) * width, Math.floor(pose / 4) * height, width, height,
+    0, 0, width, height);
+  birdFrame.pose = pose;
+  canvas.hidden = false;
+  element.classList.add('sprite-ready');
 }
 
-if (wingContext) {
-  wingFrames.addEventListener('load', () => paintWings(glide));
+if (birds.length) {
+  wingFrames.addEventListener('load', () => birds.forEach(item => paintWings(glide, item)));
   wingFrames.src = 'assets/pescarus-zbor.webp';
 }
 
@@ -53,7 +55,7 @@ function draw(now) {
   if (motion.matches) {
     previousScroll = scrollY;
     flightStart = lastScroll = undefined;
-    paintWings(glide);
+    birds.forEach(item => paintWings(glide, item));
     return;
   }
   movePhotography();
@@ -76,6 +78,12 @@ function draw(now) {
     bird.style.setProperty('--bird-y', `${Math.sin(progress * Math.PI) * rect.height * .07}px`);
     bird.style.setProperty('--bank', `${-8 + progress * 10}deg`);
     paintWings(flying ? (glide + Math.floor(elapsed / frameDuration)) % frameCount : glide);
+    birds.slice(1).forEach((item, index) => {
+      item.element.style.setProperty('--bird-x', `${progress * rect.width * (.045 - index * .014)}px`);
+      item.element.style.setProperty('--bird-y', `${Math.sin(progress * Math.PI) * (12 + index * 6)}px`);
+      const tick = Math.floor(elapsed / (frameDuration + (index + 1) * 23));
+      paintWings(flying ? (glide + tick + (index + 1) * 2) % frameCount : glide, item);
+    });
   }
   if (flying) frame = requestAnimationFrame(draw);
 }
