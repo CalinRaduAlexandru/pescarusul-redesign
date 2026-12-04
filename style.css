@@ -347,3 +347,8 @@ p, blockquote { text-wrap: pretty; }
   .signup.form-unavailable { visibility: hidden; }
   .signup.form-unavailable + .hero-fallback { display: flex; position: absolute; inset: 0; margin: 0; }
 }
+@media (max-width: 365px) {
+  .top .brand { gap: .38rem; font-size: 1.03rem; }
+  .top nav { gap: .35rem; font-size: .9rem; }
+  .top .button.small .icon { display: none; }
+}
