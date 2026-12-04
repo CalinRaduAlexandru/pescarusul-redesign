@@ -334,3 +334,16 @@ p, blockquote { text-wrap: pretty; }
   .top .edition-nav { padding-inline: .2rem; }
   .top .button.small { padding-inline: .64rem; }
 }
+@media (max-width: 700px) {
+  .hero-signup { position: relative; min-height: 56px; }
+  .hero-signup .signup {
+    display: block; width: 100%; min-height: 56px; overflow: hidden;
+    border: 3px solid #fff9ee; border-radius: 15px;
+    background: linear-gradient(90deg, #fff9ee 54%, #153e5e 54%);
+  }
+  .signup iframe { width: 100% !important; min-height: 50px; zoom: 1; }
+  .signup:not(.form-ready) iframe { visibility: hidden; }
+  .hero-signup .hero-fallback, .signup.form-ready + .hero-fallback { display: none; }
+  .signup.form-unavailable { visibility: hidden; }
+  .signup.form-unavailable + .hero-fallback { display: flex; position: absolute; inset: 0; margin: 0; }
+}
