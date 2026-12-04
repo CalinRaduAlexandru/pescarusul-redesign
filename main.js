@@ -175,10 +175,15 @@ if (signup) {
     if (!form.title) form.title = 'Formular de abonare Pescărușul';
     if (form.dataset.bhvSized === 'true') {
       signup.classList.add('form-ready');
+      clearTimeout(signupTimeout);
       signupObserver.disconnect();
     }
   }
   const signupObserver = new MutationObserver(checkSignup);
+  const signupTimeout = setTimeout(() => {
+    signup.classList.add('form-unavailable');
+    signupObserver.disconnect();
+  }, 6500);
   signupObserver.observe(signup, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-bhv-sized'] });
   checkSignup();
 }
