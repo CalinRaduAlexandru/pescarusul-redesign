@@ -229,7 +229,7 @@ p, blockquote { text-wrap: pretty; }
 .quote-art::before { content: ""; position: absolute; inset: 8% -10% -14% 12%; z-index: -1; border-radius: 55% 0 0 45% / 58% 0 0 40%; background: #f5dfbd; }
 .quotes figure:nth-child(2) .quote-art::before { background: #dce8e7; }
 .quotes figure:nth-child(3) .quote-art::before { background: #f2e3cc; }
-.quote-art img { position: absolute; right: 3%; bottom: 4%; width: 92%; height: 88%; object-fit: contain; object-position: right bottom; }
+.quote-art img { position: absolute; right: 0; bottom: 4%; width: 92%; height: 88%; object-fit: contain; object-position: center bottom; }
 .voices-wave { height: clamp(39px, 7.2vw, 93px); }
 
 .editions { padding-block: var(--section); }
@@ -301,8 +301,8 @@ p, blockquote { text-wrap: pretty; }
   .email-note .button { margin-left: 0; }
   .quotes figure { grid-template-columns: minmax(0, 2fr) minmax(78px, .9fr); border-left-width: 5px; }
   .quote-copy { padding: .95rem .3rem .95rem .8rem; }
-  .quote-art { min-height: 108px; }
-  .quote-art img { width: 100%; height: 72%; bottom: 7%; right: 2%; }
+  .quote-art { min-height: 120px; }
+  .quote-art img { width: 94%; right: 3%; height: 80%; bottom: 8%; }
   .quote-art::before { inset: 22% -25% -2% 5%; }
   .recent-heading { display: grid; grid-template-columns: minmax(0, 1fr); }
   .recent-title { text-align: left; }
@@ -360,11 +360,6 @@ p, blockquote { text-wrap: pretty; }
 
 .bird { top: clamp(14px, 2.45vw, 33px); }
 .bird > img, .bird > canvas { position: absolute; inset: 0; }
-@media (max-width: 700px) {
-  .quote-art { min-height: 120px; }
-  .quote-art img { width: 94%; right: 3%; height: 80%; object-position: center bottom; bottom: 8%; }
-  .quotes figure:first-child .quote-art img { width: 94%; }
-}
 
 .digest {
   margin-top: calc(-1 * var(--shared-tide));
