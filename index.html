@@ -9,11 +9,15 @@
 <title>Pescărușul · Vești bune din Constanța</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="preconnect" href="https://subscribe-forms.beehiiv.com">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu6-K6z9mXgjU0.woff2">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=PT+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=15">
 <link rel="stylesheet" href="footer.css?v=4">
 <link rel="stylesheet" href="motion.css?v=4">
-<script src="main.js?v=14" defer></script>
+<script src="main.js?v=15" defer></script>
+<noscript><style>.hero-signup .signup { display: none; } .hero-signup .hero-fallback { display: flex; }</style></noscript>
 </head>
 <body>
 <a class="skip" href="#continut">Mergi la conținut</a>
@@ -49,8 +53,11 @@
       <h1 id="titlu"><span>Newsletterul</span> <span>veștilor bune</span> <span>din Constanța.</span></h1>
       <p class="intro">Idei, oameni, locuri și evenimente care fac orașul mai viu și mai frumos. Gratuit, săptămânal, în fiecare joi la&nbsp;7:00.</p>
     </div>
-    <div class="hero-signup" id="abonare" data-reveal data-reveal-delay="150">
-      <div class="signup" aria-label="Formular de abonare"><script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="cc01637b-bdc5-4177-8d2e-fa89efc5236d"></script></div>
+    <div class="hero-signup" id="abonare">
+      <div class="signup" role="group" aria-label="Formular de abonare" aria-busy="true">
+        <div class="signup-preview" aria-hidden="true"><span>Adresa ta de e-mail</span><span>Abonează-te gratuit</span></div>
+        <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="cc01637b-bdc5-4177-8d2e-fa89efc5236d"></script>
+      </div>
       <a class="button hero-fallback" href="https://pescarusul.beehiiv.com/subscribe"><svg class="icon mail-symbol" aria-hidden="true"><use href="#icon-mail"/></svg>Abonează-te gratuit<svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
     </div>
     <ul class="benefits" data-reveal>
@@ -114,11 +121,14 @@
   <div class="next-landscape" data-parallax-frame aria-hidden="true">
     <img class="next-photo" src="assets/rasarit.webp" alt="" loading="lazy" decoding="async" data-depth="52">
   </div>
-  <div class="wrap next-copy" data-reveal>
-    <p class="kicker">Următorul zbor</p>
-    <h2 id="urmatorul-zbor"><span>Ediția 8 pleacă joi,</span> <time datetime="2026-12-10T07:00:00+02:00">10 decembrie, la 7:00.</time></h2>
+  <div class="wrap next-copy">
+    <p class="kicker" data-reveal>Următorul zbor</p>
+    <h2 id="urmatorul-zbor" data-reveal><span>Ediția 8 pleacă joi,</span> <time datetime="2026-12-10T07:00:00+02:00">10 decembrie, la 7:00.</time></h2>
     <div class="hero-signup closing-signup">
-      <div class="signup" aria-label="Formular de abonare"><script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="cc01637b-bdc5-4177-8d2e-fa89efc5236d"></script></div>
+      <div class="signup" role="group" aria-label="Formular de abonare" aria-busy="true">
+        <div class="signup-preview" aria-hidden="true"><span>Adresa ta de e-mail</span><span>Abonează-te gratuit</span></div>
+        <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="cc01637b-bdc5-4177-8d2e-fa89efc5236d"></script>
+      </div>
       <a class="button hero-fallback" href="https://pescarusul.beehiiv.com/subscribe">Abonează-te gratuit <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
     </div>
   </div>

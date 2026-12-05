@@ -182,14 +182,19 @@ for (const signup of document.querySelectorAll('.signup')) {
     if (!form) return;
     if (!form.title) form.title = 'Formular de abonare Pescărușul';
     if (form.dataset.bhvSized === 'true') {
-      signup.classList.add('form-ready');
       clearTimeout(signupTimeout);
       signupObserver.disconnect();
+      // Let the iframe paint at the measured size before replacing the preview.
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        signup.classList.add('form-ready');
+        signup.removeAttribute('aria-busy');
+      }));
     }
   }
   const signupObserver = new MutationObserver(checkSignup);
   const signupTimeout = setTimeout(() => {
     signup.classList.add('form-unavailable');
+    signup.removeAttribute('aria-busy');
     signupObserver.disconnect();
   }, 6500);
   signupObserver.observe(signup, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-bhv-sized'] });

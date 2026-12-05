@@ -119,12 +119,42 @@ p, blockquote { text-wrap: pretty; }
 .hero-message { width: min(100%, 700px); }
 .hero-message h1 span { display: block; }
 .intro { max-width: 38ch; margin-top: clamp(.95rem, 2.3vw, 1.75rem); color: #132d40; font-size: clamp(1.12rem, 2.45vw, 1.86rem); line-height: 1.48; }
-.hero-signup { margin: clamp(1.8rem, 5vw, 4.65rem) 0 0; }
-.signup { width: max-content; max-width: 100%; margin-inline: auto; }
-.signup.form-ready { border: 3px solid #fff9ee; border-radius: 17px; overflow: hidden; background: #fff9ee; box-shadow: 0 7px 25px #0f304137; }
-.signup iframe { display: block; width: 400px !important; max-width: 100%; zoom: 1.46; }
-.hero-fallback { font-size: clamp(1.02rem, 1.8vw, 1.3rem); }
-.signup.form-ready + .hero-fallback { display: none; }
+.hero-signup {
+  --form-zoom: 1.46;
+  position: relative;
+  width: min(100%, 584px);
+  min-height: 75px;
+  margin: clamp(1.8rem, 5vw, 4.65rem) auto 0;
+}
+.closing-signup { margin-top: clamp(1.2rem, 3vw, 2rem); }
+.signup { position: relative; min-height: 47px; zoom: var(--form-zoom); }
+.signup > script + div { position: absolute; inset: 0; }
+.signup iframe { display: block; width: 100% !important; }
+.signup:not(.form-ready) iframe { visibility: hidden; }
+/* Match the inline Beehiiv form at its final size during the provider's first render. */
+.signup-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44%;
+  height: 47px;
+  overflow: hidden;
+  border: 1px solid #1f4e79;
+  border-radius: 8px;
+  background: #fff;
+  color: #9ca3af;
+  font: 400 16px/1.2 "PT Serif", "Times New Roman", serif;
+  cursor: progress;
+}
+.signup-preview span { align-content: center; padding-inline: 16px; }
+.signup-preview span:first-child { white-space: nowrap; overflow: hidden; clip-path: inset(0 16px 0 0); }
+.signup-preview span:last-child { background: #1f4e79; color: #fff; text-align: center; white-space: nowrap; }
+.signup.form-ready .signup-preview, .signup.form-unavailable { visibility: hidden; }
+.hero-fallback {
+  display: none;
+  position: absolute;
+  inset: 0;
+  font-size: clamp(1.02rem, 1.8vw, 1.3rem);
+}
+.signup.form-unavailable + .hero-fallback { display: flex; }
 .mail-symbol { width: 1.35em; height: 1.35em; }
 .benefits {
   display: grid;
@@ -249,11 +279,12 @@ p, blockquote { text-wrap: pretty; }
   .hero-photo { object-position: 88% 47%; }
   .hero::before { background: linear-gradient(180deg, #ffe8d622 0%, #ffebd4a0 33%, #ffe1bf79 54%, transparent 68%, #0c263ca0 100%); }
   .intro { max-width: min(100%, 31ch); font-size: clamp(1.05rem, 4.1vw, 1.3rem); line-height: 1.48; }
-  .hero-signup { margin-top: 1.5rem; }
-  .hero-signup .signup { display: none; }
-  .signup.form-ready + .hero-fallback { display: inline-flex; }
+  .hero-signup { --form-zoom: 1; width: min(100%, 360px); min-height: 50px; }
+  .hero .hero-signup { margin-top: 1.5rem; }
+  .signup-preview { grid-template-columns: minmax(0, 1fr) calc(42.1% + 15px); }
+  .signup-preview span:last-child { white-space: normal; }
   main .button { width: 100%; min-height: 54px; }
-  .hero-fallback { padding-inline: .85rem; }
+  main .hero-fallback { min-height: 0; padding-inline: .85rem; }
   .hero-fallback .icon:last-child { margin-left: auto; }
   .hero-fallback .mail-symbol { margin-right: auto; }
   .bird { width: clamp(55px, 16vw, 96px); left: 2.5%; top: 1.8%; }
@@ -296,21 +327,6 @@ p, blockquote { text-wrap: pretty; }
   .button:hover, .bird { transform: none; }
 }
 
-@media (min-width: 701px) {
-  .hero-signup { position: relative; width: min(100%, 590px); height: 75px; margin-inline: auto; }
-  .signup {
-    width: 100%; height: 100%; overflow: hidden;
-    border: 3px solid #fff9ee; border-radius: 17px;
-    background: linear-gradient(90deg, #fff9ee 59%, #153e5e 59%);
-  }
-  .signup:not(.form-ready) iframe { visibility: hidden; }
-  .hero-fallback { display: none; }
-  .signup.form-unavailable { visibility: hidden; }
-  .signup.form-unavailable + .hero-fallback {
-    display: flex; position: absolute; inset: 0; margin: 0;
-  }
-}
-
 .digest, .story { --shared-tide: clamp(48px, 8vw, 106px); }
 .digest { padding-bottom: calc(var(--section) + var(--shared-tide)); }
 .story { position: relative; margin-top: calc(-1 * var(--shared-tide)); }
@@ -334,19 +350,6 @@ p, blockquote { text-wrap: pretty; }
   .top .edition-nav { padding-inline: .2rem; }
   .top .button.small { padding-inline: .64rem; }
 }
-@media (max-width: 700px) {
-  .hero-signup { position: relative; min-height: 56px; }
-  .hero-signup .signup {
-    display: block; width: 100%; min-height: 56px; overflow: hidden;
-    border: 3px solid #fff9ee; border-radius: 15px;
-    background: linear-gradient(90deg, #fff9ee 54%, #153e5e 54%);
-  }
-  .signup iframe { width: 100% !important; min-height: 50px; zoom: 1; }
-  .signup:not(.form-ready) iframe { visibility: hidden; }
-  .hero-signup .hero-fallback, .signup.form-ready + .hero-fallback { display: none; }
-  .signup.form-unavailable { visibility: hidden; }
-  .signup.form-unavailable + .hero-fallback { display: flex; position: absolute; inset: 0; margin: 0; }
-}
 @media (max-width: 365px) {
   .top .brand { gap: .38rem; font-size: 1.03rem; }
   .top nav { gap: .35rem; font-size: .9rem; }
@@ -355,38 +358,12 @@ p, blockquote { text-wrap: pretty; }
 .bird { aspect-ratio: 208 / 176; }
 .bird > img, .bird > canvas { width: 100%; height: auto; }
 
-.hero-signup { isolation: isolate; }
-.signup.form-ready { background: #fff9ee; }
 .bird { top: clamp(14px, 2.45vw, 33px); }
 .bird > img, .bird > canvas { position: absolute; inset: 0; }
-.closing-signup {
-  position: relative; width: min(100%, 590px); height: 75px;
-  margin: clamp(1.2rem, 3vw, 2rem) auto 0;
-}
 @media (max-width: 700px) {
-  .hero-signup { width: min(100%, 400px); margin-inline: auto; height: 56px; }
-  .hero-signup .signup { height: 100%; }
-  .hero-signup .signup.form-ready { background: #fff9ee; }
-  .signup iframe { min-height: 0; }
-  .closing-signup { height: 56px; }
   .quote-art { min-height: 120px; }
   .quote-art img { width: 94%; right: 3%; height: 80%; object-position: center bottom; bottom: 8%; }
   .quotes figure:first-child .quote-art img { width: 94%; }
-}
-
-/* The embedded form supplies its own border, background and button. */
-.signup.form-ready,
-.hero-signup .signup.form-ready {
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  overflow: visible;
-}
-@media (max-width: 700px) {
-  .hero-signup { width: min(100%, 360px); height: 50px; min-height: 50px; }
-  .hero-signup .signup { min-height: 50px; }
-  .signup iframe { width: 100% !important; }
 }
 
 .digest {
